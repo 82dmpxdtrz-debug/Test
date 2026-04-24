@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>웹소설 AI 어시스턴트</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 사이드바 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">웹소설 AI</span>
+            </div>
+
+            <nav class="mode-nav">
+                <p class="nav-label">집필 도구</p>
+                {% for mode_id, mode_info in modes.items() %}
+                <button class="mode-btn {% if loop.first %}active{% endif %}"
+                        data-mode="{{ mode_id }}">
+                    <span class="mode-icon">{{ loop.index }}</span>
+                    {{ mode_info.name }}
+                </button>
+                {% endfor %}
+            </nav>
+
+            <div class="genre-section">
+                <p class="nav-label">장르 선택</p>
+                <select id="genre-select" class="genre-select">
+                    <option value="">장르 선택 (선택사항)</option>
+                    <option value="판타지">판타지</option>
+                    <option value="무협">무협</option>
+                    <option value="로맨스">로맨스</option>
+                    <option value="로맨스 판타지">로맨스 판타지</option>
+                    <option value="현대 판타지">현대 판타지</option>
+                    <option value="학원물">학원물</option>
+                    <option value="아이돌물">아이돌물</option>
+                    <option value="회귀물">회귀물</option>
+                    <option value="빙의물">빙의물</option>
+                    <option value="이세계물">이세계물</option>
+                    <option value="헌터물">헌터물</option>
+                    <option value="게임 판타지">게임 판타지</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- 메인 영역 -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 id="mode-title">스토리 아이디어</h1>
+                <p id="mode-desc" class="mode-desc">원하는 설정을 입력하면 AI가 창의적인 아이디어를 제안합니다</p>
+            </div>
+
+            <div class="workspace">
+                <!-- 입력 영역 -->
+                <div class="input-section">
+                    <div class="input-wrapper">
+                        <textarea
+                            id="user-input"
+                            class="user-input"
+                            placeholder="여기에 내용을 입력하세요..."
+                            rows="5"
+                        ></textarea>
+                        <div class="input-actions">
+                            <span id="char-count" class="char-count">0자</span>
+                            <button id="generate-btn" class="generate-btn">
+                                <span class="btn-text">생성하기</span>
+                                <span class="btn-icon">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="example-prompts" id="example-prompts">
+                        <p class="example-label">예시 프롬프트:</p>
+                        <div class="example-tags" id="example-tags"></div>
+                    </div>
+                </div>
+
+                <!-- 출력 영역 -->
+                <div class="output-section" id="output-section">
+                    <div class="output-header">
+                        <span class="output-label">AI 생성 결과</span>
+                        <div class="output-actions">
+                            <button id="copy-btn" class="action-btn" title="복사">복사</button>
+                            <button id="clear-btn" class="action-btn" title="지우기">지우기</button>
+                        </div>
+                    </div>
+                    <div id="output-content" class="output-content">
+                        <div class="empty-state">
+                            <div class="empty-icon">✦</div>
+                            <p>AI가 생성한 내용이 여기에 표시됩니다</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
